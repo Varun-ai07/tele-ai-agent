@@ -1,21 +1,59 @@
+[build-system]
+requires = ["setuptools>=75"]
+build-backend = "setuptools.build_meta"
+
 [project]
 name = "tele-ai-agent"
-version = "0.1.0"
-description = "An LLM-powered Telegram assistant with real-time tool integrations like weather and stock data."
+version = "0.3.0"
+description = "An LLM-powered Telegram assistant with weather and stock lookups."
 readme = "README.md"
-requires-python = ">=3.9"
-authors = [
-  {name = "P. VARUN"}
+requires-python = ">=3.12"
+license = { text = "MIT" }
+authors = [{ name = "P. VARUN" }]
+keywords = ["telegram", "ollama", "langchain", "chatbot"]
+classifiers = [
+  "Programming Language :: Python :: 3.12",
+  "License :: OSI Approved :: MIT License",
 ]
 
+# Pinned on purpose: an unpinned install is what broke this repo. requirements.txt
+# carries the same pins and a test keeps the two lists identical.
 dependencies = [
-  "python-dotenv",
-  "python-telegram-bot",
-  "requests",
-  "aiohttp",
-  "langchain",
-  "langchain-core",
-  "ollama",
-  "yfinance",
-  "geopy"
+  "python-telegram-bot==22.8",
+  "langchain-core==1.9.4",
+  "langchain-ollama==1.2.0",
+  "httpx==0.28.1",
+  "python-dotenv==1.2.4",
 ]
+
+[project.optional-dependencies]
+dev = [
+  "pytest==9.2.0",
+  "pytest-asyncio==1.5.0",
+  "ruff==0.17.7",
+]
+
+[tool.setuptools]
+packages = ["tele_ai_agent"]
+
+[tool.pytest.ini_options]
+minversion = "8.0"
+testpaths = ["tests"]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+addopts = "-ra"
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+src = ["tele_ai_agent", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "W", "F", "I", "N", "UP", "B", "SIM", "RET", "C4", "ASYNC", "S", "PT", "RUF"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["S101", "S105", "S106"]
+"tele_ai_agent/stubs.py" = ["S105"]
+# The reply strings are the project's original user-facing copy, en dash and curly
+# apostrophe included; keep them verbatim.
+"tele_ai_agent/handlers.py" = ["RUF001"]

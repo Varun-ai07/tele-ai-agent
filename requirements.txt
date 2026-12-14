@@ -1,9 +1,7 @@
-python-dotenv
-python-telegram-bot
-requests
-aiohttp
-langchain
-langchain-core
-ollama
-yfinance
-geopy
+# Runtime dependencies, pinned. Keep this list identical to [project].dependencies
+# in pyproject.toml: tests/test_packaging.py fails if the two drift apart.
+python-telegram-bot==22.8
+langchain-core==1.9.4
+langchain-ollama==1.2.0
+httpx==0.28.1
+python-dotenv==1.2.4
